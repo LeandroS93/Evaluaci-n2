@@ -1,13 +1,16 @@
-echo "FROM nginx:alpine" > Dockerfile
-
-echo "RUN rm -rf /usr/share/nginx/html/*" >> Dockerfile
-
-echo "COPY index.html  /usr/share/nginx/html/" >> Dockerfile
-
-echo "RUN sed -i 's/listen       80;/listen       8888;/' /etc/nginx/conf.d/default.conf" >> Dockerfile
-
-echo "EXPOSE 8888" >> Dockerfile
+cat <<EOF > Dockerfile
+FROM nginx:alpine
+RUN rm -rf /usr/share/nginx/html/*
+COPY index.html /usr/share/nginx/html/
+RUN sed -i 's/listen       80;/listen       8888;/' /etc/nginx/conf.d/default.conf
+EXPOSE 8888
+EOF
 
 docker build -t eva2 .
+
 docker run -d -p 8888:8888 --name eva2 eva2
+<<<<<<< HEAD
+=======
+
+>>>>>>> midificacion
 docker ps
