@@ -9,8 +9,5 @@ EOF
 docker build -t eva2 .
 
 docker run -d -p 8888:8888 --name eva2 eva2
-<<<<<<< HEAD
-=======
 
->>>>>>> midificacion
 docker ps
