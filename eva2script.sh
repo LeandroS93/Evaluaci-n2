@@ -10,3 +10,4 @@ echo "EXPOSE 8888" >> Dockerfile
 
 docker build -t eva2 .
 docker run -d -p 8888:8888 --name eva2 eva2
+docker ps
